@@ -5,6 +5,14 @@ description: Documentation review only.
 
 Enclosure design with 21 print parts and eight fit coupons. The assembly requires one 15 V input and one LED board.
 
+## Historical enclosure
+
+The [prototype inventory](https://github.com/Takazudo/zudo-pd/blob/f700caa21759c2ef99a6296e100664f996eb4b43/products/led-lamp/enclosure/README.md#L23-L27) counts 21 printed parts for one assembly. The base and six bands account for seven pieces. The remaining parts are eight board spacers, three feet and three square posts.
+
+The [manifest](https://github.com/Takazudo/zudo-pd/blob/f700caa21759c2ef99a6296e100664f996eb4b43/products/led-lamp/doc/public/assets/enclosure/manifest.json) lists eight fit coupons separately. It also includes four reference meshes for the electronics, which are excluded from the print set.
+
+The [enclosure generator](https://github.com/Takazudo/zudo-pd/blob/f700caa21759c2ef99a6296e100664f996eb4b43/products/led-lamp/enclosure/generate.py#L143-L155) models the earlier Board P input board. Physical fit with the [P15 r1 module](https://github.com/Takazudo/zudo-pd/blob/f700caa21759c2ef99a6296e100664f996eb4b43/products/led-lamp/README.md#L7-L14), the current 15 V input, remains unverified. This documentation adopts no mechanical files or dependencies.
+
 ## Scope
 
 This review tree contains documentation only. It includes no design files, firmware, models or production package. It establishes no hardware acceptance or release.
