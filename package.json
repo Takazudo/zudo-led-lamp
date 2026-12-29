@@ -1,0 +1,18 @@
+{
+  "name": "zudo-led-lamp",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.5.2",
+  "engines": {
+    "node": ">=26.15.0"
+  },
+  "scripts": {
+    "check": "pnpm --dir doc check",
+    "build": "pnpm --dir doc build",
+    "check:links": "pnpm --dir doc check:links -- --strict-anchors --strict-broken"
+  },
+  "devDependencies": {
+    "@takazudo/zudo-circuit-doc": "^0.7.1"
+  }
+}

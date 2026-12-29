@@ -1,0 +1,28 @@
+{
+  "name": "zudo-led-lamp-doc",
+  "version": "0.0.1",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=26.15.0"
+  },
+  "scripts": {
+    "build": "zfb build",
+    "check": "zfb check",
+    "check:links": "node scripts/check-links.js"
+  },
+  "dependencies": {
+    "@takazudo/zfb": "10.2.0",
+    "@takazudo/zfb-runtime": "10.2.0",
+    "@takazudo/zfb-md-wasm": "10.2.0",
+    "@takazudo/zudo-doc": "19.3.1",
+    "@takazudo/zudo-doc-history-server": "19.3.1",
+    "@takazudo/zudo-circuit-doc": "^0.7.1",
+    "zod": "^4.3.6",
+    "diff": "^8.0.4 || ^9.0.0 || ^10.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^7.0.2",
+    "@types/node": "^26.6.12"
+  }
+}
