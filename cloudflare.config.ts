@@ -2,7 +2,8 @@
 export default {
   worker: {
     name: "zudo-led-lamp-docs",
-    compatibilityDate: "2026-12-12",
+    compatibilityDate: "2027-01-01",
+    observability: { enabled: true },
     // The custom hostname is bound once on the Worker. CI has Worker Editor
     // access only, with no zone or DNS write permission.
     workersDev: false,
