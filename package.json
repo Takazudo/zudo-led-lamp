@@ -13,6 +13,7 @@
     "check:links": "pnpm --dir doc check:links -- --strict-anchors --strict-broken"
   },
   "devDependencies": {
-    "@takazudo/zudo-circuit-doc": "^0.7.1"
+    "@takazudo/zudo-circuit-doc": "^0.7.1",
+    "cf": "1.1.0"
   }
 }
