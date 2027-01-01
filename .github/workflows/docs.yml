@@ -1,0 +1,87 @@
+name: Documentation
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    outputs:
+      digest: ${{ steps.archive.outputs.digest }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26.15.1
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile --strict-peer-dependencies
+      - run: pnpm check
+      - run: pnpm build
+      - run: pnpm check:links
+      - run: node --test scripts/deployment.test.mjs
+      - run: echo "$GITHUB_SHA" > doc/dist/revision.txt
+      - run: pnpm exec cf deploy ./doc/dist --dry-run --no-provision
+      - run: node scripts/verify-site.mjs
+      - id: archive
+        if: github.event_name == 'push'
+        run: |
+          tar -cf site.tar doc/dist
+          echo "digest=$(sha256sum site.tar | cut -d' ' -f1)" >> "$GITHUB_OUTPUT"
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'push'
+        with:
+          name: site
+          path: site.tar
+          retention-days: 2
+
+  production:
+    needs: validate
+    # Remove the false guard only through reviewed activation after operator setup.
+    if: >-
+      false && github.repository == 'Takazudo/zudo-led-lamp' &&
+      github.event_name == 'push' && github.ref == 'refs/heads/main' &&
+      !github.event.deleted && !github.event.forced && github.event.after == github.sha
+    environment: zudo-led-lamp-docs-production
+    concurrency:
+      group: docs-production
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          fetch-depth: 0
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 26.15.1
+          package-manager-cache: false
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile --strict-peer-dependencies --ignore-scripts
+      - uses: actions/download-artifact@v4
+        with:
+          name: site
+      - name: Restore verified site
+        env:
+          DIGEST: ${{ needs.validate.outputs.digest }}
+        run: |
+          echo "$DIGEST  site.tar" | sha256sum --check
+          test ! -e doc/dist
+          tar -xf site.tar
+      - run: pnpm exec cf deploy ./doc/dist --dry-run --no-provision
+      - run: node scripts/verify-site.mjs
+      - name: Check current deployment and publish prebuilt assets
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: node scripts/deploy.mjs
+      - run: node scripts/verify-site.mjs --live

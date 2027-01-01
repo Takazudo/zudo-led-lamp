@@ -2,3 +2,5 @@ node_modules/
 dist/
 .zfb/
 *.log
+.cloudflare/
+doc/.zfb-build/
