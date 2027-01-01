@@ -10,7 +10,7 @@ SHA-256 checks confirmed that both scripts match the historical source byte for 
 
 [Historical source revision](https://github.com/Takazudo/zudo-pd/tree/f700caa21759c2ef99a6296e100664f996eb4b43) · [Repository](https://github.com/Takazudo/zudo-led-lamp)
 
-The reserved documentation origin is `https://zudo-led-lamp.zudolab.dev`. Production deployment is disabled pending reviewed activation.
+The documentation origin is `https://zudo-led-lamp.zudolab.dev`.
 
 ## Local documentation checks
 
@@ -32,9 +32,9 @@ These checks cover local documentation only. Circuit validation and publication 
 
 ## Documentation deployment
 
-Pull requests and main pushes validate the public build without Cloudflare credentials. Main pushes archive the checked site. Once enabled, the production job verifies the archive checksum, compares every prebuilt asset with the archive contents, checks the current main revision and publishes to `zudo-led-lamp-docs`. Only the publish step reads `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` from `zudo-led-lamp-docs-production`. The custom domain must already be bound. CI never provisions DNS.
+Pull requests and main pushes validate the public build without Cloudflare credentials. Main pushes archive the checked site. The production job verifies the archive checksum, compares every prebuilt asset with the archive contents, checks the current main revision and publishes to `zudo-led-lamp-docs`. Only the publish step reads `CLOUDFLARE_ACCOUNT_ID` and `CLOUDFLARE_API_TOKEN` from `zudo-led-lamp-docs-production`. The custom domain must already be bound. CI never provisions DNS.
 
-Before removing the production guard, confirm the protected environment, domain, Worker identity and API metadata with the operator. A placeholder without a known revision fails closed. Review its exact deployment and version IDs and handle the initial transition in the activation PR. Never override a conflict or traffic split. After publication, CI checks the homepage, project page, assets, missing-page response and `/revision.txt` against the checked files. For rollback, coordinate restoration of the previous verified Worker version with the operator and reconcile remote state before resuming.
+The initial deployment accepts only the reviewed dashboard template at its original deployment and version IDs with 100% traffic. Later deployments require the latest version to be a single CLI rollout marked with an ancestor revision. Never override a conflict or traffic split. After publication, CI checks the homepage, project page, assets, missing-page response and `/revision.txt` against the checked files. For rollback, coordinate restoration of the previous verified Worker version with the operator and reconcile remote state before resuming.
 
 ## Template provenance
 

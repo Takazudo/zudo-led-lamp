@@ -17,7 +17,8 @@ function files(root) {
 }
 
 assert.deepEqual(config.worker, {
-  name: 'zudo-led-lamp-docs', compatibilityDate: '2026-12-12',
+  name: 'zudo-led-lamp-docs', compatibilityDate: '2027-01-01',
+  observability: { enabled: true },
   workersDev: false, previewUrls: false,
   assets: { htmlHandling: 'auto-trailing-slash', notFoundHandling: '404-page' },
 });
@@ -60,6 +61,7 @@ if (process.argv.includes('--live')) {
         const response = await fetch(origin + url, { redirect: 'error', signal: AbortSignal.timeout(12000) });
         assert.equal(response.status, status, url);
         assert(file(path).equals(Buffer.from(await response.arrayBuffer())), url);
+        console.log(status, origin + url, file(path).length, "bytes matched");
       }
       console.log('Live revision verified', process.env.GITHUB_SHA);
       break;
